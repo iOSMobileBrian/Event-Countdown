@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct EventRow: View {
-    @State var event: Event
+    let event: Event
     var body: some View {
         VStack(alignment: .leading) {
             Text(event.title)
