@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct Event: Comparable, Identifiable {
+struct Event: Comparable, Identifiable, Hashable {
     static func < (lhs: borrowing Event, rhs: borrowing Event) -> Bool {
         lhs.date < rhs.date
     }
