@@ -14,9 +14,7 @@ struct EventsView: View {
         NavigationStack {
             List {
                 ForEach(events.sorted()) { event in
-                    NavigationLink {
-                        EventForm(events: $events, eventToEdit: event)
-                    } label: {
+                    NavigationLink(value: event) {
                         EventRow(event: event)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(Rectangle())
@@ -29,13 +27,25 @@ struct EventsView: View {
                         }
                     }
                 }
-            }.toolbar {
+            }
+            .navigationDestination(for: Event.self) { event in
+                EventForm(eventToEdit: event, onSave: saveEvent)
+            }
+            .toolbar {
                 NavigationLink {
-                    EventForm(events: $events)
+                    EventForm(onSave: saveEvent)
                 } label: {
                     Label("Add", systemImage: "plus")
                 }
             }
+        }
+    }
+
+    private func saveEvent(_ event: Event) {
+        if let index = events.firstIndex(where: { $0.id == event.id }) {
+            events[index] = event
+        } else {
+            events.append(event)
         }
     }
 
